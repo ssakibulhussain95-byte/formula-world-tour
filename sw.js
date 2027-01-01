@@ -1,0 +1,2 @@
+self.addEventListener('fetch',e=>{if(e.request.method!='GET')return;e.respondWith(caches.open('f1-v1').then(async c=>{try{const r=await fetch(e.request);c.put(e.request,r.clone());return r}catch(x){return await c.match(e.request)||Response.error()}}))});
+self.addEventListener('install',e=>e.waitUntil(caches.open('f1-v1').then(c=>c.addAll(['./','index.html','manifest.json','https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js']))));
